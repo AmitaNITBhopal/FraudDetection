@@ -1,0 +1,47 @@
+package com.example.FraudDetection.Service;
+
+import com.example.FraudDetection.Model.FraudResult;
+import com.example.FraudDetection.Model.Transaction;
+
+public class FraudService {
+	
+	public FraudResult evaluate(Transaction txn) {
+        double score = 0;
+
+        // Rule 1: High amount
+        if (txn.getAmount() > 1000) {
+            score += 0.3;
+        }
+
+        // Rule 2: Suspicious location
+        if ("HIGH_RISK".equals(txn.getLocation())) {
+            score += 0.4;
+        }
+
+        // Simulate CPU-heavy ML scoring
+        score += runHeavyComputation(txn);
+
+        String decision;
+        if (score > 0.7) {
+            decision = "DECLINE";
+        } else if (score > 0.4) {
+            decision = "REVIEW";
+        } else {
+            decision = "APPROVE";
+        }
+
+        return new FraudResult(score, decision);
+    }
+
+    private double runHeavyComputation(Transaction txn) {
+        double result = 0;
+
+        // Simulate CPU load (ML model inference)
+        for (int i = 0; i < 1_000_000; i++) {
+            result += Math.sin(i) * Math.cos(i);
+        }
+
+        return Math.abs(result % 0.3); // normalize
+    }
+
+}

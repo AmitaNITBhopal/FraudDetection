@@ -1,0 +1,5 @@
+package com.example.FraudDetection.Model;
+
+public class Transaction {
+
+}

@@ -1,0 +1,12 @@
+package com.example.FraudDetection.Model;
+
+public class Transaction {
+
+	private String userId;
+    private double amount;
+    private String location;
+    private long timestamp;
+
+    // Getters & Setters
+
+}

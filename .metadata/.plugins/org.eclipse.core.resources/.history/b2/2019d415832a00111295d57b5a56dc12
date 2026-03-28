@@ -1,0 +1,31 @@
+package com.example.FraudDetection.Model;
+
+public class FraudResult {
+	
+	private double score;
+    private String decision;
+
+    public FraudResult(double score, String decision) {
+        this.setScore(score);
+        this.setDecision(decision);
+    }
+
+	public double getScore() {
+		return score;
+	}
+
+	public void setScore(double score) {
+		this.score = score;
+	}
+
+	public String getDecision() {
+		return decision;
+	}
+
+	public void setDecision(String decision) {
+		this.decision = decision;
+	}
+
+    // Getters
+
+}
